@@ -48,7 +48,7 @@ export default function Hero() {
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </a>
             <a
-              href="#modules"
+              href="#program"
               className="inline-flex items-center justify-center gap-2 border border-white/15 px-7 py-4 font-mono text-sm uppercase tracking-widest text-neutral-200 transition hover:border-red-600/60 hover:text-white"
             >
               {t.hero.secondary}

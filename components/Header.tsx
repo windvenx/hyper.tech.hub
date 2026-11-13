@@ -17,8 +17,9 @@ export default function Header() {
   }, []);
 
   const links = [
-    { href: "#modules", label: t.nav.modules },
-    { href: "#advantages", label: t.nav.advantages },
+    { href: "#price", label: t.nav.price },
+    { href: "#program", label: t.nav.program },
+    { href: "#about", label: t.nav.about },
     { href: "#register", label: t.nav.register },
     { href: "#contacts", label: t.nav.contacts },
   ];

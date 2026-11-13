@@ -1,7 +1,8 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Modules from "@/components/Modules";
-import Advantages from "@/components/Advantages";
+import Price from "@/components/Price";
+import Program from "@/components/Program";
+import About from "@/components/About";
 import RegisterForm from "@/components/RegisterForm";
 import Footer from "@/components/Footer";
 
@@ -11,8 +12,9 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Modules />
-        <Advantages />
+        <Price />
+        <Program />
+        <About />
         <RegisterForm />
       </main>
       <Footer />

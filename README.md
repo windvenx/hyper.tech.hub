@@ -1,4 +1,4 @@
-# HYPER — лендинг курсов ремонта ПК (hyper.tech.hub)
+# HYPER — лендинг практических занятий по ремонту ПК (hyper.tech.hub)
 
 Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Lucide React · заявки → Google Таблица
 
