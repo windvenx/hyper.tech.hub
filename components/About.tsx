@@ -1,9 +1,9 @@
-import { Briefcase, Clock, GraduationCap, MapPin, Wrench, type LucideIcon } from "lucide-react";
+import { Clock, GraduationCap, MapPin, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
 import { t } from "@/lib/content";
 import { site } from "@/lib/site";
 import SectionHeading from "./SectionHeading";
 
-const ICONS: LucideIcon[] = [Wrench, GraduationCap, Briefcase];
+const ICONS: LucideIcon[] = [Wrench, GraduationCap, ShieldCheck];
 
 // О сервисном центре HYPER + почему заниматься у нас — одна компактная секция
 export default function About() {
