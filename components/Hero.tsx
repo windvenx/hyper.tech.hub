@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { t } from "@/lib/content";
+import Countdown from "./Countdown";
 
 // Короткий лог диагностики — технический текст, не переводится
 const TERMINAL_LINES: { tag: string; text: string; tone: "ok" | "fix" }[] = [
@@ -39,7 +40,9 @@ export default function Hero() {
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg">{t.hero.subtitle}</p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <Countdown />
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href="#register"
               className="clip-corner glow-red group inline-flex items-center justify-center gap-2 bg-hyper px-7 py-4 font-bold uppercase tracking-wide text-white transition hover:bg-hyper-bright"
