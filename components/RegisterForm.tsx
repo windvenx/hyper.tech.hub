@@ -37,6 +37,7 @@ export default function RegisterForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...values, company }),
+        signal: AbortSignal.timeout(30000),
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("success");
@@ -186,10 +187,21 @@ export default function RegisterForm() {
               </Field>
 
               {status === "error" && (
-                <p className="flex items-start gap-2 border border-hyper-bright/50 bg-red-600/10 p-3 text-sm text-red-200" role="alert">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                  {t.form.error}
-                </p>
+                <div className="border border-hyper-bright/50 bg-red-600/10 p-3 text-sm text-red-200" role="alert">
+                  <p className="flex items-start gap-2">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                    {t.form.error}
+                  </p>
+                  {/* Запасной путь: заявка уходит прямо в WhatsApp уже заполненной */}
+                  <a
+                    href={whatsappLink(values)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 flex w-full items-center justify-center gap-2 bg-emerald-600 py-3 font-bold uppercase tracking-wide text-white transition hover:bg-emerald-500"
+                  >
+                    {t.form.sendWhatsapp}
+                  </a>
+                </div>
               )}
 
               <button
@@ -217,6 +229,18 @@ export default function RegisterForm() {
       </div>
     </section>
   );
+}
+
+function whatsappLink(v: RegistrationInput) {
+  const level = v.level ? t.form.levels[v.level as keyof typeof t.form.levels] : "";
+  const text = [
+    "Здравствуйте! Хочу записаться на курс.",
+    `Имя: ${v.name}`,
+    `Телефон: ${v.phone}`,
+    `Уровень: ${level}`,
+    `О себе: ${v.about}`,
+  ].join("\n");
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
 function Field({
